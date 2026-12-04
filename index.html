@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <meta name="description" content="Ramanan AI - Your Personal Career Assistant">
+  <title>Ramanan AI | Career Assistant</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">R</div>
+        <div>
+          <h2>Ramanan AI</h2>
+          <span>CAREER ASSISTANT</span>
+        </div>
+      </div>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+        <button class="nav-item" data-page="search">
+          <span>⌕</span> Job Search
+        </button>
+        <button class="nav-item" data-page="applications">
+          <span>▤</span> Applications
+        </button>
+        <button class="nav-item" data-page="sources">
+          <span>◎</span> Job Sources
+        </button>
+      </nav>
+
+      <div class="sidebar-label">PERSONAL</div>
+
+      <nav class="side-nav">
+        <button class="nav-item" data-page="profile">
+          <span>◉</span> My Profile
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span>⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="version-card">
+          <span class="version-dot"></span>
+          <div>
+            <strong>Version 2.4</strong>
+            <small>Universal Job Search</small>
+          </div>
+        </div>
+        <button class="signout-btn" id="signoutBtn">↪ Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+        <div class="breadcrumb">
+          <span>Workspace</span>
+          <b>/</b>
+          <strong id="pageTitle">Dashboard</strong>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-avatar" id="userAvatar">R</div>
+          <div class="user-info">
+            <strong id="userName">Guest User</strong>
+            <small id="userEmail">Sign in to continue</small>
+          </div>
+        </div>
+      </header>
+
+      <!-- LOGIN -->
+      <section class="login-screen" id="loginScreen">
+        <div class="login-card glass-card">
+          <div class="login-logo">R</div>
+          <span class="eyebrow">YOUR PERSONAL CAREER ASSISTANT</span>
+          <h1>Welcome to<br><span>Ramanan AI</span></h1>
+          <p>Discover opportunities, manage applications and move your career forward.</p>
+          <div id="googleButton"></div>
+          <div class="login-foot">Secure Google Sign-In · Version 2.4</div>
+        </div>
+      </section>
+
+      <!-- APP CONTENT -->
+      <div id="appContent" hidden>
+
+        <!-- DASHBOARD -->
+        <section class="page-section active" id="dashboardPage">
+          <div class="welcome-section">
+            <div>
+              <span class="eyebrow">YOUR CAREER WORKSPACE</span>
+              <h1>Welcome back, <span id="welcomeName">there</span> 👋</h1>
+              <p>Find your next opportunity with Ramanan AI.</p>
+            </div>
+            <button class="primary-btn" data-go="search">＋ Find Jobs</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card glass-card">
+              <span class="stat-icon purple">⌕</span>
+              <span class="stat-label">Jobs Found</span>
+              <strong id="jobsCount">0</strong>
+              <small>Available search results</small>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-icon blue">▤</span>
+              <span class="stat-label">Applications</span>
+              <strong id="applicationsCount">0</strong>
+              <small>Saved in your tracker</small>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-icon green">✓</span>
+              <span class="stat-label">Interviews</span>
+              <strong id="interviewsCount">0</strong>
+              <small>Interview stage</small>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-icon orange">★</span>
+              <span class="stat-label">Offers</span>
+              <strong id="offersCount">0</strong>
+              <small>Offers received</small>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <h2>Quick Job Search</h2>
+              <p>Explore opportunities across multiple sources.</p>
+            </div>
+            <button class="text-btn" data-go="search">View all →</button>
+          </div>
+
+          <div class="quick-search glass-card">
+            <div class="search-field">
+              <label for="quickKeyword">Job title or keyword</label>
+              <input id="quickKeyword" value="Accounts Payable" placeholder="Accounts Payable, P2P...">
+            </div>
+            <div class="search-field">
+              <label for="quickLocation">Location</label>
+              <input id="quickLocation" value="Chennai" placeholder="Enter location">
+            </div>
+            <button class="primary-btn" id="quickSearchBtn">Search Jobs →</button>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <h2>Preferred Job Sources</h2>
+              <p>Search across your favourite platforms.</p>
+            </div>
+          </div>
+
+          <div class="source-grid">
+            <a class="source-card" href="https://www.naukri.com/" target="_blank" rel="noopener">Naukri <span>↗</span></a>
+            <a class="source-card" href="https://in.indeed.com/" target="_blank" rel="noopener">Indeed <span>↗</span></a>
+            <a class="source-card" href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+            <a class="source-card" href="https://www.foundit.in/" target="_blank" rel="noopener">Foundit <span>↗</span></a>
+            <a class="source-card" href="https://www.glassdoor.co.in/" target="_blank" rel="noopener">Glassdoor <span>↗</span></a>
+          </div>
+        </section>
+
+        <!-- JOB SEARCH -->
+        <section class="page-section" id="searchPage">
+          <div class="page-heading">
+            <span class="eyebrow">UNIVERSAL JOB SEARCH</span>
+            <h1>Find your next <span>opportunity.</span></h1>
+            <p>Search integrated job sources and explore external job portals.</p>
+          </div>
+
+          <div class="search-panel glass-card">
+            <div class="filter-grid">
+              <div class="search-field">
+                <label for="jobKeyword">Job title / keyword</label>
+                <input id="jobKeyword" value="Accounts Payable" placeholder="Enter job title">
+              </div>
+              <div class="search-field">
+                <label for="jobLocation">Location</label>
+                <input id="jobLocation" value="Chennai" placeholder="Enter location">
+              </div>
+              <div class="search-field">
+                <label for="experienceFilter">Experience</label>
+                <select id="experienceFilter">
+                  <option value="all">All experience</option>
+                  <option value="fresher">Fresher</option>
+                  <option value="0-1">0–1 year</option>
+                  <option value="0-2" selected>0–2 years</option>
+                </select>
+              </div>
+              <div class="search-field">
+                <label for="dateFilter">Date posted</label>
+                <select id="dateFilter">
+                  <option value="1">Last 24 hours</option>
+                  <option value="3">Last 3 days</option>
+                  <option value="7" selected>Last 7 days</option>
+                  <option value="30">Last 30 days</option>
+                  <option value="any">Any time</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-btn search-submit" id="jobSearchBtn">⌕ Search All Jobs</button>
+          </div>
+
+          <div class="portal-panel glass-card">
+            <div>
+              <h3>Explore job portals</h3>
+              <p>Open external portal searches using your selected keywords.</p>
+            </div>
+            <div class="portal-links" id="portalLinks">
+              <span>Naukri</span>
+              <span>Indeed</span>
+              <span>LinkedIn</span>
+              <span>Foundit</span>
+              <span>Glassdoor</span>
+            </div>
+          </div>
+
+          <div class="results-heading">
+            <div>
+              <h2>Search Results</h2>
+              <p id="resultsSummary">Run a search to discover jobs.</p>
+            </div>
+            <span class="result-count" id="resultCount">0 jobs</span>
+          </div>
+
+          <div class="jobs-list" id="jobsList">
+            <div class="empty-state glass-card">
+              <div class="empty-icon">⌕</div>
+              <h3>Your next opportunity starts here</h3>
+              <p>Search for Accounts Payable, P2P or Finance Operations jobs.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section class="page-section" id="applicationsPage">
+          <div class="page-heading">
+            <span class="eyebrow">APPLICATION MANAGEMENT</span>
+            <h1>My <span>Applications</span></h1>
+            <p>Track your job application progress in one private workspace.</p>
+          </div>
+
+          <div class="application-toolbar">
+            <select id="applicationStatusFilter">
+              <option value="all">All statuses</option>
+              <option value="To review">To review</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Withdrawn">Withdrawn</option>
+            </select>
+            <button class="secondary-btn" id="exportBtn">↓ Export CSV</button>
+          </div>
+
+          <div class="applications-list" id="applicationsList">
+            <div class="empty-state glass-card">
+              <div class="empty-icon">▤</div>
+              <h3>No applications yet</h3>
+              <p>Save jobs from search results to track them here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SOURCES -->
+        <section class="page-section" id="sourcesPage">
+          <div class="page-heading">
+            <span class="eyebrow">JOB DISCOVERY NETWORK</span>
+            <h1>Job <span>Sources</span></h1>
+            <p>Explore job portals and integrated company career sources.</p>
+          </div>
+          <div class="source-grid large-source-grid">
+            <a class="source-card" href="https://www.naukri.com/" target="_blank" rel="noopener">Naukri <span>↗</span></a>
+            <a class="source-card" href="https://in.indeed.com/" target="_blank" rel="noopener">Indeed <span>↗</span></a>
+            <a class="source-card" href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+            <a class="source-card" href="https://www.foundit.in/" target="_blank" rel="noopener">Foundit <span>↗</span></a>
+            <a class="source-card" href="https://www.glassdoor.co.in/" target="_blank" rel="noopener">Glassdoor <span>↗</span></a>
+          </div>
+          <div class="section-heading">
+            <div>
+              <h2>Integrated sources</h2>
+              <p>Listings provided through available APIs and public career boards.</p>
+            </div>
+          </div>
+          <div class="integration-list glass-card">
+            <div><strong>Adzuna</strong><span class="source-status">API source</span></div>
+            <div><strong>Greenhouse</strong><span class="source-status">Public job boards</span></div>
+            <div><strong>Lever</strong><span class="source-status">Public job boards</span></div>
+            <div><strong>Ashby</strong><span class="source-status">Public job boards</span></div>
+            <div><strong>Company career pages</strong><span class="source-status">Configured boards</span></div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page-section" id="profilePage">
+          <div class="page-heading">
+            <span class="eyebrow">PERSONAL WORKSPACE</span>
+            <h1>My <span>Profile</span></h1>
+            <p>Your signed-in Google account information.</p>
+          </div>
+          <div class="profile-card glass-card">
+            <img id="profilePicture" alt="Profile" hidden>
+            <div class="profile-avatar" id="profileInitial">R</div>
+            <h2 id="profileName">Guest User</h2>
+            <p id="profileEmail">Not signed in</p>
+            <span class="profile-plan">Ramanan AI V2.4</span>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page-section" id="settingsPage">
+          <div class="page-heading">
+            <span class="eyebrow">PREFERENCES</span>
+            <h1>App <span>Settings</span></h1>
+            <p>Manage your career assistant session.</p>
+          </div>
+          <div class="settings-card glass-card">
+            <div>
+              <strong>Session security</strong>
+              <p>Google authenticated session with an eight-hour expiry.</p>
+            </div>
+            <div>
+              <strong>Application privacy</strong>
+              <p>Your application records are associated with your account.</p>
+            </div>
+            <div>
+              <strong>Application version</strong>
+              <p>Ramanan AI V2.4 – Universal Job Search</p>
+            </div>
+            <button class="secondary-btn" id="settingsSignout">Sign Out</button>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="app-footer">
+        <span>Ramanan AI © 2026</span>
+        <span>Built for your career journey ✦</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-item active" data-page="dashboard">
+      <span>⌂</span><small>Home</small>
+    </button>
+    <button class="mobile-nav-item" data-page="search">
+      <span>⌕</span><small>Search</small>
+    </button>
+    <button class="mobile-nav-item" data-page="applications">
+      <span>▤</span><small>Tracker</small>
+    </button>
+    <button class="mobile-nav-item" data-page="profile">
+      <span>◉</span><small>Profile</small>
+    </button>
+  </nav>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+              </html>
+              
